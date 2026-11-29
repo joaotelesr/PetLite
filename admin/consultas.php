@@ -42,7 +42,7 @@ $veterinarios = function_exists('listarVeterinarios') ? listarVeterinarios($cone
 <body>
     <header>
         <div class="header-wrapper">
-            <h2>🐾 PetLife Admin</h2>
+            <h2>🐾 PetLife - Painel de Gestão</h2>
             <nav>
                 <ul>
                     <li><a href="index.php">Início</a></li>
@@ -50,7 +50,9 @@ $veterinarios = function_exists('listarVeterinarios') ? listarVeterinarios($cone
                     <li><a href="pets.php">Pets</a></li>
                     <li><a href="veterinarios.php">Veterinários</a></li>
                     <li><a href="consultas.php">Consultas</a></li>
-                    <li><a href="usuarios.php">Utilizadores</a></li>
+                    <<?php if ((int)$_SESSION['id_usuario'] === 1): ?>
+                            <li><a href="usuarios.php">Usuários</a></li>
+                    <?php endif; ?>
                     <li><a href="logout.php">Sair</a></li>
                 </ul>
             </nav>
@@ -153,7 +155,9 @@ $veterinarios = function_exists('listarVeterinarios') ? listarVeterinarios($cone
                             <td><?= $c['status'] ?? 'Agendada' ?></td>
                             <td><button class="btn-editar"
                                 data-id="2"
+                                data-id_consulta="<?= htmlspecialchars($c['id_consulta']) ?>"
                                 data-data="<?= htmlspecialchars($c['data']) ?>"
+                                data-horario="<?= htmlspecialchars($c['horario']) ?>"
                                 data-nome_tutor="<?= htmlspecialchars($c['nome_tutor']) ?>"
                                 data-nome_pet="<?= htmlspecialchars($c['nome_pet']) ?>"
                                 data-nome_vet="<?= htmlspecialchars($c['nome_vet']) ?>"
@@ -161,7 +165,7 @@ $veterinarios = function_exists('listarVeterinarios') ? listarVeterinarios($cone
                                 data-descricao="<?= htmlspecialchars($c['descricao']) ?>"
                                 data-observacoes="<?= htmlspecialchars($c['observacoes']) ?>"
                                 >Editar</button></td>
-                            <td><a href="excluir-consultas.php?id_consulta=<?= $c['id_consulta'] ?>">Excluir</a></td>
+                            <td><a class="btn-excluir" href="excluir-consultas.php?id_consulta=<?= $c['id_consulta'] ?>">Excluir</a></td>
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
@@ -185,8 +189,14 @@ $veterinarios = function_exists('listarVeterinarios') ? listarVeterinarios($cone
 
                 <input type="hidden" id="edit-id">
 
-                <label>Data</label>
+                <label>ID</label>
+                <input type="text" id="edit-id_consulta" required>
+
+                <label>DATA</label>
                 <input type="data" id="edit-data" required>
+
+                <label>HORÁRIO</label>
+                <input type="horario" id="edit-horario" required>
 
                 <label>TUTOR</label>
                 <input type="text" id="edit-nome_tutor" required>
@@ -243,7 +253,11 @@ $veterinarios = function_exists('listarVeterinarios') ? listarVeterinarios($cone
 
             botao.addEventListener('click', function() {
 
-                document.getElementById('edit-id').value = this.dataset.id_consulta;
+                document.getElementById('edit-id_consulta').value = this.dataset.id_consulta;
+
+                document.getElementById('edit-data').value = this.dataset.data;
+
+                document.getElementById('edit-horario').value = this.dataset.horario;
 
                 document.getElementById('edit-nome_tutor').value = this.dataset.nome_tutor;
 

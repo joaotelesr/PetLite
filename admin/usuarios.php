@@ -1,8 +1,15 @@
 <?php
+
 // admin/usuarios.php
-require_once 'verificar.php';
+require_once 'verificar.php';           // garante que está logado (e já inicia a sessão)
 require_once '../config/conexao.php';
 require_once '../funcoes/banco-usuarios.php';
+
+// só o administrador (id 1) pode acessar esta página
+if ((int)$_SESSION['id_usuario'] !== 1) {
+    header('Location: index.php');
+    exit;
+}
 
 $erro = '';
 $sucesso = '';
@@ -15,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($nome) && !empty($email) && !empty($senha)) {
         try {
             inserirUsuario($conexao, $nome, $email, $senha);
-            $sucesso = "Utilizador cadastrado com sucesso!";
+            $sucesso = "Usuário cadastrado com sucesso!";
         } catch (PDOException $e) {
             $erro = "Erro ao cadastrar: Este e-mail já pode estar em uso.";
         }
@@ -27,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if (isset($_GET['excluir'])) {
     $id = (int)$_GET['excluir'];
     // Evita que o admin exclua a própria conta ativa no momento
-    if ($id !== $_SESSION['id_usuario']) {
+    if ($id !== (int) $_SESSION['id_usuario']) {
         excluirUsuario($conexao, $id);
         header('Location: usuarios.php');
         exit;
@@ -44,7 +51,7 @@ $usuarios = listarUsuarios($conexao);
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <title>Gestão de Utilizadores - PetLife</title>
+    <title>Gestão de usuários - PetLife</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -58,7 +65,7 @@ $usuarios = listarUsuarios($conexao);
                 <li><a href="pets.php">Pets</a></li>
                 <li><a href="veterinarios.php">Veterinários</a></li>
                 <li><a href="consultas.php">Consultas</a></li>
-                <li><a href="usuarios.php">Utilizadores</a></li>
+                <li><a href="usuarios.php">Usuários</a></li>
                 <li><a href="logout.php">Sair</a></li>
             </ul>
         </nav>
@@ -106,6 +113,7 @@ $usuarios = listarUsuarios($conexao);
                             <?php else: ?>
                                 <span style="color: var(--text-muted); font-size: 13px;">(A sua conta)</span>
                             <?php endif; ?>
+
                         </td>
                     </tr>
                 <?php endforeach; ?>
