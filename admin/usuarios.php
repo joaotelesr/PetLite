@@ -18,10 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = trim($_POST['nome']);
     $email = trim($_POST['email']);
     $senha = trim($_POST['senha']);
+    $tipo_perfil = trim($_POST['tipo_perfil']);
 
-    if (!empty($nome) && !empty($email) && !empty($senha)) {
+    if (!empty($nome) && !empty($email) && !empty($senha) && !empty($tipo_perfil)) {
         try {
-            inserirUsuario($conexao, $nome, $email, $senha);
+            inserirUsuario($conexao, $nome, $email, $senha, $tipo_perfil);
             $sucesso = "Usuário cadastrado com sucesso!";
         } catch (PDOException $e) {
             $erro = "Erro ao cadastrar: Este e-mail já pode estar em uso.";
@@ -98,7 +99,7 @@ $usuarios = listarUsuarios($conexao);
                     <th>ID</th>
                     <th>Nome</th>
                     <th>E-mail</th>
-                    <th>Ações</th>
+                    <th colspan="2">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -113,6 +114,14 @@ $usuarios = listarUsuarios($conexao);
                             <?php else: ?>
                                 <span style="color: var(--text-muted); font-size: 13px;">(A sua conta)</span>
                             <?php endif; ?>
+                                <td><button class="btn-editar"
+                                data-id="2"
+                                data-id_usuario="<?=htmlspecialchars($u['id_usuario'])?>"
+                                data-email="<?= htmlspecialchars($u['email']) ?>"
+                                data-senha="<?= htmlspecialchars($u['senha']) ?>"
+                                data-tipo_perfil="<?= htmlspecialchars($u['tipo_perfil']) ?>"
+                                data-nome="<?= htmlspecialchars($u['nome']) ?>">
+                                >Editar</button></td>
 
                         </td>
                     </tr>
@@ -120,5 +129,110 @@ $usuarios = listarUsuarios($conexao);
             </tbody>
         </table>
     </div>
+    <!-- Modal de edição -->
+    <div id="modalEditar" class="modal">
+
+        <div class="modal-conteudo">
+
+            <span id="fecharModal" class="fechar">&times;</span>
+
+            <h2>Editar Tutor</h2>
+
+            <form id="formEditar">
+
+                <input type="hidden" id="edit-id_usuario">
+
+                <label>EMAIL</label>
+                <input type="text" id="edit-email" required>
+
+                <label>SENHA</label>
+                <input type="text" id="edit-senha" required>
+
+                <label>TIPO DO PERFIL</label>
+                <input type="text" id="edit-tipo_perfil" required>
+
+                <label>NOME</label>
+                <input type="text" id="edit-nome" required>
+
+            
+
+                <div class="botoes-modal">
+
+                    <button type="button" id="cancelar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" id="salvar">
+                        Salvar alterações
+                    </button>
+                    
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+<script>
+ 
+
+        const modal = document.getElementById('modalEditar');
+
+        const botoesEditar = document.querySelectorAll('.btn-editar');
+
+        const fecharModal = document.getElementById('fecharModal');
+
+        const cancelar = document.getElementById('cancelar');
+
+        const form = document.getElementById('formEditar');
+
+
+        // Abrir modal e preencher os dados
+        botoesEditar.forEach(botao => {
+
+            botao.addEventListener('click', function() {
+
+                document.getElementById('edit-id_usuario').value = this.dataset.id_usuario;
+
+                document.getElementById('edit-email').value = this.dataset.email;
+
+                document.getElementById('edit-senha').value = this.dataset.senha;
+
+                document.getElementById('edit-tipo_perfil').value = this.dataset.tipo_perfil;
+
+                document.getElementById('edit-nome').value = this.dataset.nome;
+
+
+                modal.style.display = 'flex';
+
+            });
+
+        });
+
+
+        // Fechar modal
+        function fechar() {
+            modal.style.display = 'none';
+        }
+
+        fecharModal.addEventListener('click', fechar);
+
+        cancelar.addEventListener('click', fechar);
+
+
+        // Fechar clicando fora
+        modal.addEventListener('click', function(event) {
+
+            if (event.target === modal) {
+                fechar();
+            }
+
+        });
+
+
+
+
+ </script>
 </body>
 </html>
