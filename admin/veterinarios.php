@@ -1,5 +1,6 @@
 <?php
 // admin/veterinarios.php
+require_once 'verificar.php';
 require_once '../config/conexao.php';
 require_once '../funcoes/banco-veterinarios.php';
 
@@ -37,7 +38,7 @@ $veterinarios = listarVeterinarios($conexao);
                 <li><a href="pets.php">Pets</a></li>
                 <li><a href="veterinarios.php">Veterinários</a></li>
                 <li><a href="consultas.php">Consultas</a></li>
-                    <<?php if ((int)$_SESSION['id_usuario'] === 1): ?>
+                    <?php if ((int)$_SESSION['id_usuario'] === 1): ?>
                             <li><a href="usuarios.php">Usuários</a></li>
                     <?php endif; ?>
                 <li><a href="logout.php">Sair</a></li>
@@ -84,7 +85,7 @@ $veterinarios = listarVeterinarios($conexao);
                     <td><?= htmlspecialchars($vet['especialidade']) ?></td>
                     <td><?= htmlspecialchars($vet['situacao']) ?></td>
                     <td><button class="btn-editar"
-                                data-id="2"
+                                data-id="<?= $vet['id_veterinario'] ?>"
                                 data-nome="<?=htmlspecialchars($vet['nome'])?>"
                                 data-crvm="<?= htmlspecialchars($vet['crmv']) ?>"
                                 data-especialidade="<?= htmlspecialchars($vet['especialidade']) ?>"

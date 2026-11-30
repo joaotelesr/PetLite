@@ -1,17 +1,16 @@
 <?php
-// admin/consultas.php
-
+// admin/excluir-consultas.php
+require_once 'verificar.php';           // só usuários logados podem excluir
 require_once '../funcoes/banco-consultas.php';
 
-//1 receber o id da consulta a ser excluido
-$id_consulta = $_GET["id_consulta"];
+// 1) recebe o id pela URL e converte para número inteiro
+$id = (int) ($_GET['id_consulta'] ?? 0);
 
-//echo ("id_tutor: $id_tutor");
+// 2) só exclui se veio um id válido
+if ($id > 0) {
+    ExcluirConsultas($conexao, $id);
+}
 
-//2 excluir com a funcao excluirTutor
-ExcluirConsultas($conexao, $id_consulta);
-
-//3 redirecionar para a tela tutores.php
+// 3) volta para a listagem
 header('Location: consultas.php');
-
-?>
+exit;

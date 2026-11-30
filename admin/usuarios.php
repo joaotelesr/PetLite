@@ -115,12 +115,11 @@ $usuarios = listarUsuarios($conexao);
                                 <span style="color: var(--text-muted); font-size: 13px;">(A sua conta)</span>
                             <?php endif; ?>
                                 <td><button class="btn-editar"
-                                data-id="2"
+                                data-id="<?= $u['id_usuario'] ?>"
                                 data-id_usuario="<?=htmlspecialchars($u['id_usuario'])?>"
                                 data-email="<?= htmlspecialchars($u['email']) ?>"
-                                data-senha="<?= htmlspecialchars($u['senha']) ?>"
-                                data-tipo_perfil="<?= htmlspecialchars($u['tipo_perfil']) ?>"
-                                data-nome="<?= htmlspecialchars($u['nome']) ?>">
+                                data-tipo_perfil="<?= htmlspecialchars($u['tipo_perfil'] ?? '') ?>"
+                                data-nome="<?= htmlspecialchars($u['nome']) ?>"
                                 >Editar</button></td>
 
                         </td>
@@ -146,7 +145,7 @@ $usuarios = listarUsuarios($conexao);
                 <input type="text" id="edit-email" required>
 
                 <label>SENHA</label>
-                <input type="text" id="edit-senha" required>
+                <input type="password" id="edit-senha" placeholder="Nova senha (deixe em branco para manter)">
 
                 <label>TIPO DO PERFIL</label>
                 <input type="text" id="edit-tipo_perfil" required>
@@ -197,7 +196,7 @@ $usuarios = listarUsuarios($conexao);
 
                 document.getElementById('edit-email').value = this.dataset.email;
 
-                document.getElementById('edit-senha').value = this.dataset.senha;
+                document.getElementById('edit-senha').value = '';
 
                 document.getElementById('edit-tipo_perfil').value = this.dataset.tipo_perfil;
 

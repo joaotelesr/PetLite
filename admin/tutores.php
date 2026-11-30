@@ -1,5 +1,6 @@
 <?php
 // admin/tutores.php
+require_once 'verificar.php';
 require_once '../funcoes/banco-tutores.php';
 
 // Processa o formulário de cadastro caso seja enviado
@@ -38,7 +39,7 @@ $tutores = listarTutores($conexao);
                 <li><a href="pets.php">Pets</a></li>
                 <li><a href="veterinarios.php">Veterinários</a></li>
                 <li><a href="consultas.php">Consultas</a></li>
-                    <<?php if ((int)$_SESSION['id_usuario'] === 1): ?>
+                    <?php if ((int)$_SESSION['id_usuario'] === 1): ?>
                             <li><a href="usuarios.php">Usuários</a></li>
                     <?php endif; ?>
                 <li><a href="logout.php">Sair</a></li>
@@ -83,13 +84,12 @@ $tutores = listarTutores($conexao);
                     <td><?= htmlspecialchars($tutor['telefone']) ?></td>
                     <td><?= htmlspecialchars($tutor['email']) ?></td>
                     <td><button class="btn-editar"
-                                data-id="2"
+                                data-id="<?= $tutor['id_tutor'] ?>"
                                 data-nome="<?=htmlspecialchars($tutor['nome'])?>"
                                 data-cpf="<?= htmlspecialchars($tutor['cpf']) ?>"
                                 data-telefone="<?= htmlspecialchars($tutor['telefone']) ?>"
                                 data-email="<?= htmlspecialchars($tutor['email']) ?>"
-                                data-endereco="<?= htmlspecialchars($tutor['endereco']) ?>">
-                    
+                                data-endereco="<?= htmlspecialchars($tutor['endereco']) ?>"
                     >Editar</button></td>
                     <td><a class="btn-excluir" href="excluir-tutores.php?id_tutor=<?= $tutor['id_tutor'] ?>">Excluir</a></td>
 

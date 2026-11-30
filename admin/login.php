@@ -10,25 +10,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $senhaInformada = trim($_POST['senha']);
 
     if (!empty($email) && !empty($senhaInformada)) {
-        // Busca o utilizador pelo e-mail
-        $stmt = $conexao->prepare("SELECT * FROM USUARIO WHERE email = :email and senha = :senha");
-        $stmt->execute([':email' => $email, ':senha' => $senhaInformada]);
+        // 1) Busca o usuário SÓ pelo e-mail (a senha é conferida no PHP, não no SQL)
+        $stmt = $conexao->prepare("SELECT * FROM USUARIO WHERE email = :email");
+        $stmt->execute([':email' => $email]);
         $usuario = $stmt->fetch();
 
-      
-
+        $senhaOk = false;
         if ($usuario) {
-            // Descobre qual é o nome exato da coluna de senha na base de dados
-                $_SESSION['id_usuario'] = $usuario['id_usuario'] ?? $usuario['id'] ?? 1;
-                $_SESSION['nome_usuario'] = $usuario['nome'] ?? 'Administrador';
-                header('Location: index.php');
-                exit;
-        
-            } else {
-                $erro = 'E-mail ou senha incorretos.';
+            $senhaGuardada = $usuario['senha'];
+
+            if (password_get_info($senhaGuardada)['algo'] !== null) {
+                // 2a) Senha criptografada (password_hash): confere com password_verify
+                $senhaOk = password_verify($senhaInformada, $senhaGuardada);
+            } elseif (hash_equals($senhaGuardada, $senhaInformada)) {
+                // 2b) Senha antiga gravada em texto puro: aceita uma última vez
+                //     e já troca por uma versão criptografada no banco
+                $senhaOk = true;
+                $novoHash = password_hash($senhaInformada, PASSWORD_DEFAULT);
+                $upd = $conexao->prepare("UPDATE USUARIO SET senha = :senha WHERE id_usuario = :id");
+                $upd->execute([':senha' => $novoHash, ':id' => $usuario['id_usuario']]);
             }
-        
-    
+        }
+
+        if ($senhaOk) {
+            // 3) Gera um novo id de sessão (evita "sequestro de sessão") e guarda o usuário
+            session_regenerate_id(true);
+            $_SESSION['id_usuario'] = (int) $usuario['id_usuario'];
+            $_SESSION['nome_usuario'] = $usuario['nome'] ?: 'Administrador';
+            header('Location: index.php');
+            exit;
+        } else {
+            $erro = 'E-mail ou senha incorretos.';
+        }
     }
 }
 ?>

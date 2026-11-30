@@ -50,7 +50,7 @@ $veterinarios = function_exists('listarVeterinarios') ? listarVeterinarios($cone
                     <li><a href="pets.php">Pets</a></li>
                     <li><a href="veterinarios.php">Veterinários</a></li>
                     <li><a href="consultas.php">Consultas</a></li>
-                    <<?php if ((int)$_SESSION['id_usuario'] === 1): ?>
+                    <?php if ((int)$_SESSION['id_usuario'] === 1): ?>
                             <li><a href="usuarios.php">Usuários</a></li>
                     <?php endif; ?>
                     <li><a href="logout.php">Sair</a></li>
@@ -154,7 +154,7 @@ $veterinarios = function_exists('listarVeterinarios') ? listarVeterinarios($cone
                             <td><?= $c['nome_vet'] ?? $c['nome_vet'] ?? 'N/D' ?></td>
                             <td><?= $c['status'] ?? 'Agendada' ?></td>
                             <td><button class="btn-editar"
-                                data-id="2"
+                                data-id="<?= $c['id_consulta'] ?>"
                                 data-id_consulta="<?= htmlspecialchars($c['id_consulta']) ?>"
                                 data-data="<?= htmlspecialchars($c['data']) ?>"
                                 data-horario="<?= htmlspecialchars($c['horario']) ?>"

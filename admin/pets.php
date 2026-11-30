@@ -1,5 +1,6 @@
 <?php
 // admin/pets.php
+require_once 'verificar.php';
 require_once '../funcoes/banco-pets.php';
 require_once '../funcoes/banco-tutores.php';
 
@@ -58,7 +59,7 @@ $tutores = listarTutores($conexao);
                 <li><a href="pets.php">Pets</a></li>
                 <li><a href="veterinarios.php">Veterinários</a></li>
                 <li><a href="consultas.php">Consultas</a></li>
-                    <<?php if ((int)$_SESSION['id_usuario'] === 1): ?>
+                    <?php if ((int)$_SESSION['id_usuario'] === 1): ?>
                             <li><a href="usuarios.php">Usuários</a></li>
                     <?php endif; ?>
                 <li><a href="logout.php">Sair</a></li>
@@ -131,7 +132,7 @@ $tutores = listarTutores($conexao);
                     <td><?= htmlspecialchars($pet['sexo']) ?></td>
                     <td><?= htmlspecialchars($pet['peso']) ?> kg</td>
                     <td><button class="btn-editar"
-                                data-id="2"
+                                data-id="<?= $pet['id_pet'] ?>"
                                 data-nome="<?=htmlspecialchars($pet['nome'])?>"
                                 data-tutor="<?= htmlspecialchars($pet['nome_tutor']) ?>"
                                 data-especie="<?= htmlspecialchars($pet['especie']) ?>"
@@ -140,7 +141,7 @@ $tutores = listarTutores($conexao);
                                 data-observacoes="<?= htmlspecialchars($pet['observacoes']) ?>">
                                 Editar
                                 </button>
-                    <td><a class="btn-excluir" href="excluir-tutores.php?id_tutor=<?= $tutor['id_tutor'] ?>">Excluir</a></td>
+                    <td><a class="btn-excluir" href="excluir-pets.php?id_pet=<?= $pet['id_pet'] ?>" onclick="return confirm('Excluir este pet?')">Excluir</a></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

@@ -99,7 +99,7 @@ $totalConsultas = count($consultas);
                     <li><a href="pets.php">Pets</a></li>
                     <li><a href="veterinarios.php">Veterinários</a></li>
                     <li><a href="consultas.php">Consultas</a></li>
-                    <<?php if ((int)$_SESSION['id_usuario'] === 1): ?>
+                    <?php if ((int)$_SESSION['id_usuario'] === 1): ?>
                             <li><a href="usuarios.php">Usuários</a></li>
                     <?php endif; ?>
                     <li><a href="logout.php">Sair</a></li>
